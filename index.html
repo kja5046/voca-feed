@@ -222,7 +222,7 @@ const P=[
  {e:'🙄',bg:'#f6eef8',n:'엄마가 공부하래',h:'mom_says_study',t:['엄마가 공부하래서 {W} 펴놓고 폰 보는 중','엄마한테 {W} 뜻 물어봤는데 엄마가 앎… 충격','방문 열릴 때마다 {W} 외우는 척 스킬 만렙','엄마: 공부해 / 나: 지금 {W} 하는 중임']},
  {e:'☔',bg:'#e5eef6',n:'비 오는 날 감성',h:'rainy_mood',t:['빗소리 들으면서 {W} 외우니까 집중 잘 됨','우산 두고 와서 도서관에 갇힘 덕분에 {W} 외움','비 오는 날엔 {W} 같은 단어가 더 잘 외워지는 기분']}
 ];
-const GEN=['{W} 맨날 헷갈림 나만 그럼?','{W} 이거 시험에 진짜 잘 나옴 저장각','타임라인에 {W} 또 떴네 이번엔 진짜 외운다','{W} 외웠다고 생각했는데 아니었음ㅋㅋ'];
+const GEN=['{W} 맨날 헷갈림 나만 그럼?','{W} 이거 시험에 진짜 잘 나옴 저장각','탐라에 {W} 또 떴네 이번엔 진짜 외운다','{W} 외웠다고 생각했는데 아니었음ㅋㅋ','아니 근데 {W} 이거 왜 자꾸 헷갈림?? 킹받네','{W} 뜻 아는 트친 알티 좀','{W} 모르는 사람 나밖에 없냐… 실화냐','{W} 이번 기출에 나왔다는 거 레전드','트친들 {W} 외웠어? 나만 못 외웠어?','{W} 또 틀림 이쯤 되면 운명','인용으로 {W} 예문 하나씩 써주고 가셈ㅋㅋ'];
 const ETYT=['{W} 이거 쪼개면 {EP} 이라서 바로 외워짐 ㄹㅇ','{W} 어원 알고 나니까 왜 그 뜻인지 이해됨 {EP}','어원으로 외우는 사람 손 → {W} = {EP}'];
 const DAILY=['원어민 친구가 진짜 이렇게 말함 "{W}"','회의 때 써먹을 표현 저장: "{W}"','이 표현 알면 영어 좀 하는 척 가능 "{W}"'];
 const QT=['@나 아까 탐라에서 본 {W} 뭐였지... 기억 안남ㅋㅋㅋ','@나 {W} 뜻 아는 사람 급구','@나 방금 모의고사에 {W} 나왔는데 이거 뭐임??','@나 {W} 맞히면 맞팔해줌ㅋㅋ','@나 너 아까 {W} 봤잖아 뭐였는지 알려줘'];
@@ -240,9 +240,10 @@ const sess=()=>S.sess[S.day]||(S.sess[S.day]={c:0,end:0,q:[],qi:0,ok:[],seen:[]}
 const dayWords=d=>BYDAY[d]||[];
 const ago=k=>{const n=hsh('t'+k)%58+1;return n<50?n+'분':(n-49)+'시간'};
 
-function personaFor(x){return x.d>52?null:pick(P,'p'+x.w)}
+function personaFor(x){if(x.tw)return P.find(p=>p.h===x.tw[0])||pick(P,'p'+x.w);return x.d>52?null:pick(P,'p'+x.w)}
 function tweetText(x){
  const W=`<span class="w" data-i="${x.i}">${esc(x.w)}</span>`;
+ if(x.tw)return esc(x.tw[1]).replace(/\[\[(.+?)\]\]/g,(m,a)=>`<span class="w" data-i="${x.i}">${a}</span>`);
  let t;
  if(x.d>52)t=pick(DAILY,'d'+x.w);
  else{const p=personaFor(x),r=hsh('r'+x.w)%10;
